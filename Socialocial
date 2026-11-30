@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10121b">
+
+<title>ONE - Social Network</title>
+
+<style>
+* 
+/* =================================
+   PROJECT ONE - SOCIAL MEDIA APP
+   VERSION 1.0
+================================= */
+
+/* GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #10121b;
+    --surface: #191c29;
+    --card: #202434;
+    --primary: #a78bfa;
+    --secondary: #8059e8;
+    --text: #ffffff;
+    --muted: #9ca3af;
+    --border: #30374b;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 20px;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--primary);
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+
+main {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+    padding-bottom: 100px;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STORIES */
+
+.stories {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 15px 0;
+    scrollbar-width: none;
+}
+
+.stories::-webkit-scrollbar {
+    display: none;
+}
+
+.story {
+    min-width: 65px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.story-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #a78bfa,
+        #ec4899
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 8px;
+    font-size: 22px;
+    border: 2px solid var(--primary);
+}
+
+/* CARDS */
+
+.card {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 16px;
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* POST HEADER */
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #8059e8,
+        #ec4899
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.username {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.time {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* POST MEDIA */
+
+.post-media {
+    width: 100%;
+    height: 240px;
+    background: linear-gradient(
+        135deg,
+        #382b66,
+        #172c48
+    );
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.post-text {
+    color: #e5e7eb;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* BUTTONS */
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: var(--secondary);
+    color: white;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #946cf5;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.secondary {
+    background: #30374b;
+}
+
+/* CONNECTIONS */
+
+.connection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.connection:last-child {
+    border-bottom: none;
+}
+
+/* INPUTS */
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #30374b;
+    color: white;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+}
+
+input[type="file"] {
+    background: var(--surface);
+}
+
+/* BOTTOM NAVIGATION */
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 13px 4px;
+    border-top: 1px solid var(--border);
+    z-index: 200;
+}
+
+nav button {
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 7px;
+    line-height: 1.5;
+}
+
+nav button:hover {
+    color: var(--primary);
+    background: transparent;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 400px) {
+    main {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    nav button {
+        font-size: 11px;
+        padding: 5px;
+    }
+
+    .post-media {
+        height: 200px;
+    }
+}
+
+/* END PROJECT ONE CSS */
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ONE.</div>
+
+    <div class="header-icons">
+        <span onclick="showPage('notifications')">♧</span>
+        <span onclick="showPage('profile')">●</span>
+    </div>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <h2>Welcome to ONE</h2>
+    <p class="subtitle">
+        One Platform. Every Creator.
+    </p>
+
+    <h3>Discover Creators</h3>
+
+    <div class="stories">
+        <div class="story">
+            <div class="story-circle">+</div>
+            Your Story
+        </div>
+
+        <div class="story">
+            <div class="story-circle">👤</div>
+            Creator 1
+        </div>
+
+        <div class="story">
+            <div class="story-circle">🎨</div>
+            Creator 2
+        </div>
+
+        <div class="story">
+            <div class="story-circle">🎬</div>
+            Creator 3
+        </div>
+    </div>
+
+    <h3>Latest Posts</h3>
+
+    <div class="card">
+
+        <div class="post-header">
+            <div class="avatar">M</div>
+            <div>
+                <div class="username">ONE Creator</div>
+                <div class="time">2 hours ago</div>
+            </div>
+        </div>
+
+        <div class="post-media">
+            Your Content Here
+        </div>
+
+        <p class="post-text">
+            Welcome to ONE! A new world of social media
+            where creators can share their ideas.
+        </p>
+
+        <div class="actions">
+            <button onclick="likePost(this)">♡ Like</button>
+            <button class="secondary"
+                onclick="commentPost()">Comment</button>
+            <button class="secondary"
+                onclick="alert('Share feature coming soon!')">
+                Share
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPLORE PAGE -->
+
+<section id="explore" class="page">
+    <h2>Explore</h2>
+    <p class="subtitle">Discover new content and creators.</p>
+
+    <div class="card">
+        <h3>Trending Content</h3>
+        <div class="post-media">Explore ONE</div>
+    </div>
+</section>
+
+<!-- CREATE PAGE -->
+
+<section id="create" class="page">
+    <h2>Create Post</h2>
+
+    <div class="card">
+        <p>Share something with the world.</p>
+        <br>
+
+        <input type="file" accept="image/*,video/*"
+            id="mediaInput">
+
+        <br><br>
+
+        <textarea id="caption"
+            placeholder="Write your caption..."
+            style="width:100%;height:100px;padding:12px;
+            border-radius:10px;background:#30374b;
+            color:white;border:0;">
+        </textarea>
+
+        <br><br>
+
+        <button onclick="createPost()">Publish Post</button>
+    </div>
+</section>
+
+<!-- LIVE PAGE -->
+
+<section id="live" class="page">
+    <h2>ONE Live</h2>
+
+    <div class="card">
+        <div class="post-media">LIVE</div>
+        <p>Connect with your audience.</p>
+        <br>
+        <button onclick="alert('Live streaming coming soon!')">
+            Start Live
+        </button>
+    </div>
+</section>
+
+<!-- PROFILE PAGE -->
+
+<section id="profile" class="page">
+    <h2>Your Profile</h2>
+
+    <div class="card">
+        <div class="avatar">M</div>
+        <br>
+        <h3>ONE User</h3>
+        <p class="subtitle">Welcome to your profile.</p>
+        <p>Posts: 0 | Followers: 0 | Following: 0</p>
+    </div>
+
+    <div class="card">
+        <h3>Connected Accounts</h3>
+
+        <div class="connection">
+            Instagram
+            <button onclick="connect('Instagram')">Connect</button>
+        </div>
+
+        <div class="connection">
+            Facebook
+            <button onclick="connect('Facebook')">Connect</button>
+        </div>
+
+        <div class="connection">
+            YouTube
+            <button onclick="connect('YouTube')">Connect</button>
+        </div>
+    </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section id="notifications" class="page">
+    <h2>Notifications</h2>
+    <div class="card">
+        <p>No notifications yet.</p>
+    </div>
+</section>
+
+</main>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <button onclick="showPage('home')">⌂<br>Home</button>
+    <button onclick="showPage('explore')">⌕<br>Explore</button>
+    <button onclick="showPage('create')">＋<br>Create</button>
+    <button onclick="showPage('live')">◉<br>Live</button>
+    <button onclick="showPage('profile')">♙<br>Profile</button>
+</nav>
+
+<script>
+
+// PAGE NAVIGATION
+
+
+/* =====================================
+   PROJECT ONE
+   JAVASCRIPT VERSION 1.0
+===================================== */
+
+// 1. PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// 2. LIKE SYSTEM
+
+function likePost(button) {
+
+    const isLiked = button.dataset.liked === "true";
+
+    if (isLiked) {
+
+        button.innerHTML = "♡ Like";
+        button.dataset.liked = "false";
+
+    } else {
+
+        button.innerHTML = "♥ Liked";
+        button.dataset.liked = "true";
+
+    }
+}
+
+
+// 3. COMMENT SYSTEM
+
+function commentPost(button) {
+
+    const comment = prompt("Write your comment:");
+
+    if (!comment || !comment.trim()) {
+        return;
+    }
+
+    const post = button.closest(".card");
+
+    if (!post) return;
+
+    let commentBox = post.querySelector(".comments");
+
+    if (!commentBox) {
+
+        commentBox = document.createElement("div");
+
+        commentBox.className = "comments";
+
+        post.appendChild(commentBox);
+
+    }
+
+    const newComment = document.createElement("p");
+
+    newComment.textContent = "You: " + comment.trim();
+
+    newComment.style.marginTop = "10px";
+
+    commentBox.appendChild(newComment);
+
+}
+
+
+// 4. MEDIA PREVIEW
+
+const mediaInput = document.getElementById("mediaInput");
+
+if (mediaInput) {
+
+    mediaInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4",
+            "video/webm"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert("Please select a supported image or video.");
+
+            this.value = "";
+
+            return;
+        }
+
+        const preview = document.getElementById("mediaPreview");
+
+        if (!preview) return;
+
+        if (preview.dataset.url) {
+            URL.revokeObjectURL(preview.dataset.url);
+        }
+
+        const url = URL.createObjectURL(file);
+
+        preview.dataset.url = url;
+
+        preview.innerHTML = "";
+
+        let media;
+
+        if (file.type.startsWith("image/")) {
+
+            media = document.createElement("img");
+
+        } else {
+
+            media = document.createElement("video");
+
+            media.controls = true;
+
+        }
+
+        media.src = url;
+
+        media.style.width = "100%";
+        media.style.maxHeight = "300px";
+        media.style.objectFit = "contain";
+        media.style.borderRadius = "12px";
+
+        preview.appendChild(media);
+
+    });
+
+}
+
+
+// 5. CREATE NEW POST
+
+function createPost() {
+
+    const file = document.getElementById("mediaInput").files[0];
+
+    const caption = document.getElementById("caption").value.trim();
+
+    if (!file) {
+
+        alert("Please select a photo or video.");
+
+        return;
+
+    }
+
+    const feed = document.getElementById("home");
+
+    if (!feed) return;
+
+    const post = document.createElement("div");
+
+    post.className = "card";
+
+    const header = document.createElement("div");
+
+    header.className = "post-header";
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "avatar";
+
+    avatar.textContent = "M";
+
+    const userInfo = document.createElement("div");
+
+    const username = document.createElement("div");
+
+    username.className = "username";
+
+    username.textContent = "ONE Creator";
+
+    const time = document.createElement("div");
+
+    time.className = "time";
+
+    time.textContent = "Just now";
+
+    userInfo.append(username, time);
+
+    header.append(avatar, userInfo);
+
+    const mediaBox = document.createElement("div");
+
+    mediaBox.className = "post-media";
+
+    const url = URL.createObjectURL(file);
+
+    let media;
+
+    if (file.type.startsWith("image/")) {
+
+        media = document.createElement("img");
+
+    } else {
+
+        media = document.createElement("video");
+
+        media.controls = true;
+
+    }
+
+    media.src = url;
+
+    media.style.width = "100%";
+    media.style.height = "100%";
+    media.style.objectFit = "contain";
+
+    mediaBox.appendChild(media);
+
+    const text = document.createElement("p");
+
+    text.className = "post-text";
+
+    text.textContent = caption;
+
+    const actions = document.createElement("div");
+
+    actions.className = "actions";
+
+    const likeButton = document.createElement("button");
+
+    likeButton.textContent = "♡ Like";
+
+    likeButton.dataset.liked = "false";
+
+    likeButton.onclick = function() {
+        likePost(this);
+    };
+
+    const commentButton = document.createElement("button");
+
+    commentButton.className = "secondary";
+
+    commentButton.textContent = "Comment";
+
+    commentButton.onclick = function() {
+        commentPost(this);
+    };
+
+    actions.append(likeButton, commentButton);
+
+    post.append(header, mediaBox, text, actions);
+
+    feed.insertBefore(post, feed.children[feed.children.length - 1]);
+
+    document.getElementById("mediaInput").value = "";
+
+    document.getElementById("caption").value = "";
+
+    const preview = document.getElementById("mediaPreview");
+
+    if (preview) {
+        preview.innerHTML = "";
+        delete preview.dataset.url;
+    }
+
+    alert("Your post was added to the local feed!");
+
+    showPage("home");
+
+}
+
+
+// 6. SOCIAL ACCOUNT CONNECTION
+
+function connect(platform) {
+
+    alert(
+        platform +
+        " connection is not active yet. Official API integration will be added later."
+    );
+
+}
+
+
+// 7. NOTIFICATIONS
+
+function showNotification(message) {
+
+    alert(message);
+
+}
+
+
+// 8. APP START
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    console.log("ONE Social Platform Started!");
+
+    console.log("Version 1.0");
+
+});
+
+</script>
+
+</body>
+</html>
